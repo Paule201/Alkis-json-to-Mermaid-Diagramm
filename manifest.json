@@ -1,0 +1,15 @@
+{
+    "manifest_version": 3,
+    "name": "ALKIS JSON → Mermaid",
+    "version": "1.0",
+    "description": "Liest ALKIS-JSON direkt aus dem Browser-Tab und speichert ein Mermaid-Diagramm.",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "downloads"
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "ALKIS zu Mermaid konvertieren"
+    }
+  }
