@@ -2,9 +2,6 @@
 
 Chrome-Erweiterung (Manifest V3), die ALKIS-Flurstückshistorie als JSON direkt aus dem geöffneten Browser-Tab liest und daraus ein Mermaid-Flussdiagramm (`.mmd`) erzeugt.
 
-**Kurzbeschreibung (für das GitHub-Repo-Feld "About"):**
-Chrome-Erweiterung, die ALKIS-Flurstücks-JSON (Vorgänger/Nachfolger) aus dem aktuellen Tab in ein Mermaid-Diagramm umwandelt und als `.mmd` (optional zusammen mit der `.json`) speichert.
-
 ## Funktionen
 
 - Liest den Text des aktiven Tabs und parst ihn als JSON
