@@ -1,1 +1,91 @@
-# Alkis-json-to-Mermaid-Diagramm
+# ALKIS JSON → Mermaid
+
+Chrome-Erweiterung (Manifest V3), die ALKIS-Flurstückshistorie als JSON direkt aus dem geöffneten Browser-Tab liest und daraus ein Mermaid-Flussdiagramm (`.mmd`) erzeugt.
+
+**Kurzbeschreibung (für das GitHub-Repo-Feld "About"):**
+Chrome-Erweiterung, die ALKIS-Flurstücks-JSON (Vorgänger/Nachfolger) aus dem aktuellen Tab in ein Mermaid-Diagramm umwandelt und als `.mmd` (optional zusammen mit der `.json`) speichert.
+
+## Funktionen
+
+- Liest den Text des aktiven Tabs und parst ihn als JSON
+- Erzeugt ein Mermaid-Flowchart (`flowchart TB`, ELK-Renderer) der Flurstücks-Historie
+- Kanten zeigen Vorgänger → Nachfolger-Beziehungen, beschriftet mit Jahr bzw. Änderungsart
+- Aktuelle Flurstücke werden grün hervorgehoben
+- Flurstückskennzeichen werden lesbar formatiert (`Gemarkung-Flur-Zähler/Nenner`, fehlender Nenner als `____`)
+- Zwei Speicheroptionen:
+  - **Nur Diagramm (.mmd)**
+  - **JSON + Diagramm (.json + .mmd)**
+- Dateien werden über den Browser-Dialog "Speichern unter" abgelegt (kein automatisches Speichern, der Explorer wird nicht automatisch geöffnet)
+- Dateiname automatisch aus dem aktuellen Flurstück, z. B. `Flurstueck_1234-5-67/____.mmd` (unzulässige Zeichen werden durch `-` ersetzt)
+
+## Installation (Entwicklermodus)
+
+1. Repository klonen oder als ZIP herunterladen und entpacken
+2. In Chrome `chrome://extensions` öffnen
+3. Oben rechts den **Entwicklermodus** aktivieren
+4. **Entpackte Erweiterung laden** wählen und den Projektordner auswählen
+
+## Verwendung
+
+1. Die ALKIS-JSON-Antwort im Browser-Tab öffnen (die Seite muss reines JSON anzeigen)
+2. Auf das Erweiterungs-Icon klicken
+3. Einen der beiden Buttons wählen und im Speichern-Dialog den Ort bestimmen
+
+## Erwartetes JSON-Format
+
+```json
+{
+  "aktuell": ["<Flurstückskennzeichen>"],
+  "folge": [
+    {
+      "fsk": "<Flurstückskennzeichen>",
+      "end": "<Zeitstempel oder Jahr/Nummer-Änderungsart>",
+      "vorgaenger": ["<Flurstückskennzeichen>"],
+      "nachfolger": ["<Flurstückskennzeichen>"]
+    }
+  ]
+}
+```
+
+Es muss mindestens `folge` oder `aktuell` vorhanden sein, sonst meldet die Erweiterung einen Fehler.
+
+## Beschriftung der Kanten
+
+| Wert in `end` | Anzeige |
+|---|---|
+| ISO-Datum ab 2015 (`2019-05-03…`) | Jahr (`2019`) |
+| Reines Jahr ab 2015 | Jahr |
+| `Jahr/Nummer-Code` vor 2015 | z. B. `2008/123-11 – Zerlegung` |
+| Sonstiger Text | unverändert |
+
+Bekannte Änderungsarten: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Grenzherstellung, 41 Einführung eines neuen Flurstückes, 45 Umgemarkung, 46 Interne Veränderung, 51 Flächenänderung, 52 Beschreibung, 53 Lagebezeichnung, 54 Nutzungsarten, 56 Zusätzliche Angaben, 57 Eintragung von Verfahren.
+
+## Diagramm ansehen
+
+Die `.mmd`-Datei lässt sich z. B. öffnen mit:
+
+- [Mermaid Live Editor](https://mermaid.live)
+- VS Code mit einer Mermaid-Preview-Erweiterung
+- jedem Tool, das Mermaid mit ELK-Layout unterstützt
+
+## Berechtigungen
+
+| Berechtigung | Zweck |
+|---|---|
+| `activeTab` | Zugriff auf den aktuell geöffneten Tab nach Klick auf die Erweiterung |
+| `scripting` | Auslesen des Seitentexts |
+| `downloads` | Speichern der Dateien |
+
+Es werden keine Daten an externe Server gesendet, die gesamte Verarbeitung läuft lokal im Browser.
+
+## Projektstruktur
+
+```
+manifest.json   Erweiterungs-Manifest
+popup.html      Oberfläche des Popups
+popup.js        Parsing, Mermaid-Erzeugung, Download
+```
+
+## Lizenz
+
+Noch festzulegen (z. B. MIT).
