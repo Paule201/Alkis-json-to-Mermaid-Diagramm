@@ -61,9 +61,11 @@ Bekannte Änderungsarten: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Gr
 
 Die `.mmd`-Datei lässt sich z. B. öffnen mit:
 
+- Nutzung in der Nextcloud zum bearbeiten und Teilen
 - [Mermaid Live Editor](https://mermaid.live)
 - VS Code mit einer Mermaid-Preview-Erweiterung
 - jedem Tool, das Mermaid mit ELK-Layout unterstützt
+  
 
 ## Berechtigungen
 
