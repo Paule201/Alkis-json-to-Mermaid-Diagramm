@@ -85,4 +85,5 @@ popup.js        Parsing, Mermaid-Erzeugung, Download
 
 ## Lizenz
 
-Noch festzulegen (z. B. MIT).
+Dieses Projekt steht unter der MIT-Lizenz.
+Copyright (c) 2026 Paule201
