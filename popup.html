@@ -48,6 +48,12 @@
     button.secondary:hover {
       background-color: #244c7b;
     }
+    button.view {
+      background-color: #00abfa;
+    }
+    button.view:hover {
+      background-color: #30848f;
+    }
     #status {
       margin-top: 4px;
       font-size: 12px;
@@ -59,7 +65,9 @@
 </head>
 <body>
   <h3>ALKIS → Mermaid</h3>
-  <p>Liest die JSON-Daten aus dem aktuell geöffneten Tab und speichert die Datei(en).</p>
+  <p>Liest die JSON-Daten aus dem aktuell geöffneten Tab und zeigt oder speichert das Diagramm.</p>
+  <button id="viewBtn" class="view">Diagramm in neuem Tab anzeigen</button>
+  <button id="downloadViewBtn" class="view">Speichern (.mmd) &amp; in neuem Tab anzeigen</button>
   <button id="convertBtn">Nur Diagramm (.mmd) speichern</button>
   <button id="convertJsonBtn" class="secondary">JSON + Diagramm (.json + .mmd) speichern</button>
   <div id="status"></div>
