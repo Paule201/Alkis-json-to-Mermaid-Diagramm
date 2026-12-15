@@ -2,7 +2,7 @@
 
 Chrome-Erweiterung, die ALKIS-Flurstückshistorie als JSON direkt aus dem geöffneten Browser-Tab liest und daraus ein Mermaid-Flussdiagramm (`.mmd`) erzeugt.
 
-In guter Zusammenarbeit mit Claude.ai wurde diese Erweiterung erstellt. 
+Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt. 
 
 ## Funktionen
 
@@ -30,7 +30,7 @@ In guter Zusammenarbeit mit Claude.ai wurde diese Erweiterung erstellt.
 
 1. Die ALKIS-JSON-Antwort im Browser-Tab öffnen (die Seite muss reines JSON anzeigen)
 2. Auf das Erweiterungs-Icon klicken
-3. Einen der vier Buttons wählen; beim Speichern bestimmst du den Ort im Speichern-Dialog
+3. Eine der vier möglichen Speicher und Anzeigeoptionen wählen.
 
 ## Erwartetes JSON-Format
 
@@ -59,13 +59,14 @@ Es muss mindestens `folge` oder `aktuell` vorhanden sein, sonst meldet die Erwei
 | `Jahr/Nummer-Code` vor 2015 | z. B. `2008/123-11 – Zerlegung` |
 | Sonstiger Text | unverändert |
 
-Bekannte Änderungsarten: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Grenzherstellung, 41 Einführung eines neuen Flurstückes, 45 Umgemarkung, 46 Interne Veränderung, 51 Flächenänderung, 52 Beschreibung, 53 Lagebezeichnung, 54 Nutzungsarten, 56 Zusätzliche Angaben, 57 Eintragung von Verfahren.
+Bekannte Änderungsarten aus der ALB Zeit: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Grenzherstellung, 41 Einführung eines neuen Flurstückes, 45 Umgemarkung, 46 Interne Veränderung, 51 Flächenänderung, 52 Beschreibung, 53 Lagebezeichnung, 54 Nutzungsarten, 56 Zusätzliche Angaben, 57 Eintragung von Verfahren.
 
 ## Diagramm ansehen
 
 Die Erweiterung enthält einen eigenen Viewer (Mermaid + ELK-Layout, lokal gebündelt, keine externen Server). Alternativ lässt sich eine gespeicherte `.mmd`-Datei z. B. öffnen mit:
 
 - [Mermaid Live Editor](https://mermaid.live)
+- Nutzung des Diagrammes in der Nextcloud, zum Verteilen der Informationen an dritte.
 - VS Code mit einer Mermaid-Preview-Erweiterung
 - jedem Tool, das Mermaid mit ELK-Layout unterstützt
 
