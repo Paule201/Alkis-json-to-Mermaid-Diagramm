@@ -93,6 +93,14 @@ Die Erweiterung enthält einen eigenen Viewer (Mermaid + ELK-Layout, lokal gebü
 
 Es werden keine Daten an externe Server gesendet, die gesamte Verarbeitung läuft lokal im Browser.
 
+## Funktioniert in überprüften Browsern
+
+| Browser | Status | 
+|---|---|             
+| Chrome | ✅ |    
+| Edge | ✅ |
+| Firefox | ⌛ |
+
 ## Projektstruktur
 
 ```
@@ -114,6 +122,13 @@ npm run build
 ```
 
 `viewer.bundle.js` ist gebündelter Mermaid-Code (ca. 6 MB) und wird nicht von Hand bearbeitet.
+
+# Credits #
+
+  * Kataster-, Vermessungs- und Liegenschaftsamt der Hanse- und Universitätsstadt Rostock
+  * Gemini
+  * Claude.ai
+
 
 ## Lizenz
 
