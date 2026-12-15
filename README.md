@@ -32,6 +32,18 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 2. Auf das Erweiterungs-Icon klicken
 3. Eine der vier möglichen Speicher und Anzeigeoptionen wählen.
 
+## Ist diese Erweiterung etwas für dich?
+ 
+Wenn du mit ALKIS-Flurstücksdaten arbeitest und nachvollziehen willst, wie ein Flurstück entstanden ist, dann ja. Das gilt zum Beispiel für:
+ 
+- Mitarbeitende in Vermessungs- und Katasterämtern
+- Öffentlich bestellte Vermessungsingenieure
+- Geodaten- und GIS-Fachleute
+- Notare sowie Immobilien- und Bauverwaltungen
+- Entwickler, die mit ALKIS-JSON arbeiten
+ 
+Die Erweiterung macht aus dem JSON mit einem Klick ein übersichtliches Diagramm. Es zeigt, welche Flurstücke durch Zerlegung oder Verschmelzung auseinander hervorgegangen sind. Du brauchst dafür keine eigenen Skripte.
+
 ## Erwartetes JSON-Format
 
 ```json
