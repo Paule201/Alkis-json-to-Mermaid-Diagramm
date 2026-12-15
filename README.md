@@ -19,6 +19,12 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 - Dateien werden über den Browser-Dialog "Speichern unter" abgelegt (kein automatisches Speichern, der Explorer wird nicht automatisch geöffnet)
 - Dateiname automatisch aus dem aktuellen Flurstück, z. B. `Flurstueck_1234-5-67/____.mmd` (unzulässige Zeichen werden durch `-` ersetzt)
 
+
+> [!IMPORTANT]
+> Die hinterlegten Nummern in der **popup.js** Datei sind auf das alte Automatisierte Liegenschaftsbuch der Hanse und Universitätsstadt Rostock gerichtet. Bitte überprüfen Sie das die in Ihrem katasterat damalieg gelteneden Daten mit dieser Liste übereinstimmen.
+> Sollte dies nicht der fall sein passen Sie bitte die Liste an. 
+
+
 ## Installation (Entwicklermodus)
 
 1. Repository klonen oder als ZIP herunterladen und entpacken
