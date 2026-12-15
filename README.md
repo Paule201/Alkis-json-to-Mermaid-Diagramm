@@ -7,8 +7,8 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 ## Funktionen
 
 - Liest den Text des aktiven Tabs und parst ihn als JSON
-- Erzeugt ein Mermaid-Flowchart (`flowchart TB`, ELK-Renderer) der Flurstücks-Historie
-- Kanten zeigen Vorgänger → Nachfolger-Beziehungen, beschriftet mit Jahr bzw. Änderungsart
+- Erzeugt ein Mermaid-Flowchart (`flowchart TB`, ELK-Renderer) der Flurstückshistorie
+- Kanten zeigen Vorgänger-→-Nachfolger-Beziehungen, beschriftet mit Jahr bzw. Änderungsart
 - Aktuelle Flurstücke werden grün hervorgehoben
 - Flurstückskennzeichen werden lesbar formatiert (`Gemarkung-Flur-Zähler/Nenner`, fehlender Nenner als `____`)
 - Vier Optionen:
@@ -17,12 +17,12 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
   - **Nur Diagramm (.mmd) speichern**
   - **JSON + Diagramm (.json + .mmd) speichern**
 - Dateien werden über den Browser-Dialog "Speichern unter" abgelegt (kein automatisches Speichern, der Explorer wird nicht automatisch geöffnet)
-- Dateiname automatisch aus dem aktuellen Flurstück, z. B. `Flurstueck_1234-5-67/____.mmd` (unzulässige Zeichen werden durch `-` ersetzt)
+- Der Dateiname wird automatisch aus dem aktuellen Flurstück generiert, z. B. `Flurstueck_1234-5-67/____.mmd` (unzulässige Zeichen werden durch `-` ersetzt)
 
 
 > [!IMPORTANT]
-> Die hinterlegten Nummern in der **popup.js** Datei sind auf das alte Automatisierte Liegenschaftsbuch der Hanse und Universitätsstadt Rostock gerichtet. Bitte überprüfen Sie das die in Ihrem katasterat damalieg gelteneden Daten mit dieser Liste übereinstimmen.
-> Sollte dies nicht der fall sein passen Sie bitte die Liste an. 
+> Die hinterlegten Nummern in der **popup.js** -Datei sind auf das alte Automatisierte Liegenschaftsbuch der Hanse und Universitätsstadt Rostock gerichtet. Bitte überprüfe, ob die damals im Katasteramt geltenden Daten mit dieser Liste übereinstimmen.
+> Sollte dies nicht der Fall sein, passe bitte die Liste an. 
 
 
 ## Installation (Entwicklermodus)
@@ -36,7 +36,7 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 
 1. Die ALKIS-JSON-Antwort im Browser-Tab öffnen (die Seite muss reines JSON anzeigen)
 2. Auf das Erweiterungs-Icon klicken
-3. Eine der vier möglichen Speicher und Anzeigeoptionen wählen.
+3. Eine der vier möglichen Speicher- und Anzeigeoptionen wählen.
 
 ## Ist diese Erweiterung etwas für dich?
  
@@ -68,7 +68,7 @@ Die Erweiterung macht aus dem JSON mit einem Klick ein übersichtliches Diagramm
 
 Es muss mindestens `folge` oder `aktuell` vorhanden sein, sonst meldet die Erweiterung einen Fehler.
 
-## Beschriftung der Kanten
+## Beschriftung der Verknüpfungen
 
 | Wert in `end` | Anzeige |
 |---|---|
@@ -77,14 +77,14 @@ Es muss mindestens `folge` oder `aktuell` vorhanden sein, sonst meldet die Erwei
 | `Jahr/Nummer-Code` vor 2015 | z. B. `2008/123-11 – Zerlegung` |
 | Sonstiger Text | unverändert |
 
-Bekannte Änderungsarten aus der ALB Zeit: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Grenzherstellung, 41 Einführung eines neuen Flurstückes, 45 Umgemarkung, 46 Interne Veränderung, 51 Flächenänderung, 52 Beschreibung, 53 Lagebezeichnung, 54 Nutzungsarten, 56 Zusätzliche Angaben, 57 Eintragung von Verfahren.
+Bekannte Änderungsarten aus der ALB-Zeit: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Grenzherstellung, 41 Einführung eines neuen Flurstückes, 45 Umgemarkung, 46 Interne Veränderung, 51 Flächenänderung, 52 Beschreibung, 53 Lagebezeichnung, 54 Nutzungsarten, 56 Zusätzliche Angaben, 57 Eintragung von Verfahren.
 
 ## Diagramm ansehen
 
 Die Erweiterung enthält einen eigenen Viewer (Mermaid + ELK-Layout, lokal gebündelt, keine externen Server). Alternativ lässt sich eine gespeicherte `.mmd`-Datei z. B. öffnen mit:
 
 - [Mermaid Live Editor](https://mermaid.live)
-- Nutzung des Diagrammes in der Nextcloud, zum Verteilen der Informationen an dritte.
+- Nutzung des Diagrammes in der Nextcloud, zum Verteilen der Informationen an Dritte.
 - VS Code mit einer Mermaid-Preview-Erweiterung
 - jedem Tool, das Mermaid mit ELK-Layout unterstützt
 
@@ -129,7 +129,7 @@ npm run build
 
 `viewer.bundle.js` ist gebündelter Mermaid-Code (ca. 6 MB) und wird nicht von Hand bearbeitet.
 
-# Credits #
+# Credits
 
   * Kataster-, Vermessungs- und Liegenschaftsamt der Hanse- und Universitätsstadt Rostock
   * Gemini
