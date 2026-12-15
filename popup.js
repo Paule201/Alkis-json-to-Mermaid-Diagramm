@@ -175,7 +175,17 @@ function downloadText(text, filename) {
   });
 }
 
-async function convert(saveJson) {
+// Legt das Diagramm kurzzeitig im Session-Speicher ab und öffnet den Viewer in einem neuen Tab.
+async function openViewer(mmd, name) {
+  const id = "diagram_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+  await chrome.storage.session.set({ [id]: { mmd, name } });
+  await chrome.tabs.create({
+    url: chrome.runtime.getURL("viewer.html") + "?id=" + encodeURIComponent(id),
+  });
+}
+
+// mode: "mmd" | "json+mmd" | "view" | "mmd+view"
+async function convert(mode) {
   const statusEl = document.getElementById("status");
   const buttons = document.querySelectorAll("button");
   buttons.forEach((b) => (b.disabled = true));
@@ -222,15 +232,23 @@ async function convert(saveJson) {
       baseName = `Flurstueck_${cleanId}`;
     }
 
-    if (saveJson) {
+    if (mode === "json+mmd") {
       await downloadText(rawText, `${baseName}.json`);
     }
-    await downloadText(mermaidOutput, `${baseName}.mmd`);
+    if (mode === "mmd" || mode === "json+mmd" || mode === "mmd+view") {
+      await downloadText(mermaidOutput, `${baseName}.mmd`);
+    }
+    if (mode === "view" || mode === "mmd+view") {
+      await openViewer(mermaidOutput, baseName);
+    }
 
     statusEl.className = "success";
-    statusEl.textContent = saveJson
-      ? `Fertig! "${baseName}.json" und "${baseName}.mmd" gespeichert.`
-      : `Fertig! "${baseName}.mmd" gespeichert.`;
+    statusEl.textContent = {
+      mmd: `Fertig! "${baseName}.mmd" gespeichert.`,
+      "json+mmd": `Fertig! "${baseName}.json" und "${baseName}.mmd" gespeichert.`,
+      view: "Diagramm in neuem Tab geöffnet.",
+      "mmd+view": `"${baseName}.mmd" gespeichert und Diagramm in neuem Tab geöffnet.`,
+    }[mode];
   } catch (err) {
     statusEl.className = "error";
     statusEl.textContent = /cancel/i.test(err.message)
@@ -241,9 +259,7 @@ async function convert(saveJson) {
   }
 }
 
-document
-  .getElementById("convertBtn")
-  .addEventListener("click", () => convert(false));
-document
-  .getElementById("convertJsonBtn")
-  .addEventListener("click", () => convert(true));
+document.getElementById("convertBtn").addEventListener("click", () => convert("mmd"));
+document.getElementById("convertJsonBtn").addEventListener("click", () => convert("json+mmd"));
+document.getElementById("viewBtn").addEventListener("click", () => convert("view"));
+document.getElementById("downloadViewBtn").addEventListener("click", () => convert("mmd+view"));
