@@ -2,7 +2,7 @@
 
 Chrome-Erweiterung, die ALKIS-Flurstückshistorie als JSON direkt aus dem geöffneten Browser-Tab liest und daraus ein Mermaid-Flussdiagramm (`.mmd`) erzeugt.
 
-In guter Zusammenarbeit mit Claud.ai wurde diese Erweiterung erstellt. 
+In guter Zusammenarbeit mit Claude.ai wurde diese Erweiterung erstellt. 
 
 ## Funktionen
 
