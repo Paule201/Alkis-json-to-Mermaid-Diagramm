@@ -21,7 +21,7 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 
 
 > [!IMPORTANT]
-> Die hinterlegten Nummern in der **popup.js** -Datei sind auf das alte Automatisierte Liegenschaftsbuch der Hanse und Universitätsstadt Rostock gerichtet. Bitte überprüfe, ob die damals im Katasteramt geltenden Daten mit dieser Liste übereinstimmen.
+> Die hinterlegten Nummern in der **popup.js** -Datei sind auf das alte Automatisierte Liegenschaftsbuch der Hanse und Universitätsstadt Rostock gerichtet. Bitte überprüfe, ob die damals in deinem Katasteramt geltenden Daten mit dieser Liste übereinstimmen.
 > Sollte dies nicht der Fall sein, passe bitte die Liste an. 
 
 
