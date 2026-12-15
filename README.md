@@ -2,7 +2,8 @@
 
 Chrome-Erweiterung (Manifest V3), die ALKIS-Flurstückshistorie als JSON direkt aus dem geöffneten Browser-Tab liest und daraus ein Mermaid-Flussdiagramm (`.mmd`) erzeugt.
 
-Erweiterung wurde mit Hilfe von Claude.ai Entwickelt.
+**Kurzbeschreibung (für das GitHub-Repo-Feld "About"):**
+Chrome-Erweiterung, die ALKIS-Flurstücks-JSON (Vorgänger/Nachfolger) aus dem aktuellen Tab in ein Mermaid-Diagramm umwandelt und als `.mmd` (optional zusammen mit der `.json`) speichert.
 
 ## Funktionen
 
@@ -11,9 +12,11 @@ Erweiterung wurde mit Hilfe von Claude.ai Entwickelt.
 - Kanten zeigen Vorgänger → Nachfolger-Beziehungen, beschriftet mit Jahr bzw. Änderungsart
 - Aktuelle Flurstücke werden grün hervorgehoben
 - Flurstückskennzeichen werden lesbar formatiert (`Gemarkung-Flur-Zähler/Nenner`, fehlender Nenner als `____`)
-- Zwei Speicheroptionen:
-  - **Nur Diagramm (.mmd)**
-  - **JSON + Diagramm (.json + .mmd)**
+- Vier Optionen:
+  - **Diagramm in neuem Tab anzeigen** (nichts wird heruntergeladen; Zoom per Mausrad/Doppelklick, Verschieben per Ziehen, SVG-Export)
+  - **Speichern (.mmd) & in neuem Tab anzeigen**
+  - **Nur Diagramm (.mmd) speichern**
+  - **JSON + Diagramm (.json + .mmd) speichern**
 - Dateien werden über den Browser-Dialog "Speichern unter" abgelegt (kein automatisches Speichern, der Explorer wird nicht automatisch geöffnet)
 - Dateiname automatisch aus dem aktuellen Flurstück, z. B. `Flurstueck_1234-5-67/____.mmd` (unzulässige Zeichen werden durch `-` ersetzt)
 
@@ -28,7 +31,7 @@ Erweiterung wurde mit Hilfe von Claude.ai Entwickelt.
 
 1. Die ALKIS-JSON-Antwort im Browser-Tab öffnen (die Seite muss reines JSON anzeigen)
 2. Auf das Erweiterungs-Icon klicken
-3. Einen der beiden Buttons wählen und im Speichern-Dialog den Ort bestimmen
+3. Einen der vier Buttons wählen; beim Speichern bestimmst du den Ort im Speichern-Dialog
 
 ## Erwartetes JSON-Format
 
@@ -61,13 +64,11 @@ Bekannte Änderungsarten: 11 Zerlegung, 12 Sonderung, 15/16 Verschmelzung, 20 Gr
 
 ## Diagramm ansehen
 
-Die `.mmd`-Datei lässt sich z. B. öffnen mit:
+Die Erweiterung enthält einen eigenen Viewer (Mermaid + ELK-Layout, lokal gebündelt, keine externen Server). Alternativ lässt sich eine gespeicherte `.mmd`-Datei z. B. öffnen mit:
 
-- Nutzung in der Nextcloud zum bearbeiten und Teilen
 - [Mermaid Live Editor](https://mermaid.live)
 - VS Code mit einer Mermaid-Preview-Erweiterung
 - jedem Tool, das Mermaid mit ELK-Layout unterstützt
-  
 
 ## Berechtigungen
 
@@ -76,6 +77,7 @@ Die `.mmd`-Datei lässt sich z. B. öffnen mit:
 | `activeTab` | Zugriff auf den aktuell geöffneten Tab nach Klick auf die Erweiterung |
 | `scripting` | Auslesen des Seitentexts |
 | `downloads` | Speichern der Dateien |
+| `storage` | Kurzzeitige Übergabe des Diagramms an den Viewer-Tab (Session-Speicher, wird beim Schließen des Browsers gelöscht) |
 
 Es werden keine Daten an externe Server gesendet, die gesamte Verarbeitung läuft lokal im Browser.
 
@@ -84,10 +86,27 @@ Es werden keine Daten an externe Server gesendet, die gesamte Verarbeitung läuf
 ```
 manifest.json   Erweiterungs-Manifest
 popup.html      Oberfläche des Popups
-popup.js        Parsing, Mermaid-Erzeugung, Download
+popup.js        Parsing, Mermaid-Erzeugung, Download, Öffnen des Viewers
+viewer.html     Viewer-Seite (neuer Tab)
+viewer.bundle.js  Gebündelter Viewer inkl. Mermaid + ELK (generiert)
+build/          Quellcode des Viewers, Build-Konfiguration, Skript für die Notices
+THIRD-PARTY-NOTICES.md  Lizenzen der gebündelten Bibliotheken
 ```
+
+## Viewer neu bauen (nur bei Änderungen am Viewer oder Mermaid-Update)
+
+```
+cd build
+npm install
+npm run build
+```
+
+`viewer.bundle.js` ist gebündelter Mermaid-Code (ca. 6 MB) und wird nicht von Hand bearbeitet.
 
 ## Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz.
-Copyright (c) 2026 Paule201
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+
+Die Erweiterung enthält gebündelte Open-Source-Bibliotheken (u. a. Mermaid und den ELK-Layouter, dieser unter EPL-2.0) mit eigenen Lizenzen. Details und Lizenztexte: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Copyright (c) 2026 DEIN NAME
