@@ -1,0 +1,14 @@
+{
+  "name": "alkis-mermaid-viewer-build",
+  "private": true,
+  "scripts": {
+    "build": "esbuild viewer-src.js --bundle --minify --format=iife --platform=browser --outfile=../viewer.bundle.js"
+  },
+  "dependencies": {
+    "@mermaid-js/layout-elk": "^1.0.2",
+    "mermaid": "^12.4.1"
+  },
+  "devDependencies": {
+    "esbuild": "*"
+  }
+}

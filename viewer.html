@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10141d"><title>ALKIS · Mermaid Viewer</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--panel:#171e2b;--line:#303b4e;--text:#e7edf7;--muted:#9aa8bd;--accent:#7894ff}
+*{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column}header{height:56px;flex:0 0 56px;background:#0b1019;border-bottom:1px solid #293346;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:16px}.mark{width:30px;height:30px;border-radius:8px;background:#536fd5;display:grid;place-items:center}
+.sub{font-size:12px;color:#aab6c9}.toolbar{min-height:56px;flex:0 0 auto;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;flex-wrap:wrap}
+.fileinfo{display:flex;align-items:center;gap:10px;min-width:0}.fileicon{width:32px;height:32px;border-radius:8px;background:#27365b;color:#b9c8ff;display:grid;place-items:center;font-weight:800}
+.filename{font-weight:650;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filesub{font-size:11px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button{border:1px solid #3a465b;border-radius:8px;padding:8px 11px;background:#202a3a;color:#e3eaf5;font:600 12px system-ui;cursor:pointer;white-space:nowrap}
+button:hover{background:#2b3850;border-color:#6379bd}.primary{background:#536fd5;border-color:#536fd5;color:#fff}.primary:hover{background:#435dbd;color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;background:#111722;background-image:radial-gradient(#293447 .8px,transparent .8px);background-size:22px 22px}
+#stage.dragging{cursor:grabbing}
+#canvas{position:absolute;top:0;left:0;transform-origin:0 0}
+#error{display:none;position:absolute;z-index:3;left:18px;right:18px;bottom:16px;max-width:850px;margin:auto;padding:12px 14px;border:1px solid #8e4949;border-radius:10px;background:#3a2025;color:#ffd9d9;white-space:pre-wrap;font-size:12px}
+footer{height:32px;flex:0 0 32px;border-top:1px solid var(--line);background:#151c28;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--muted);font-size:11px;gap:12px}
+.status{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#20a36a}.dot.err{background:#d05a5a}
+@media(max-width:720px){header{height:50px;flex-basis:50px;padding:0 11px}.sub{display:none}.toolbar{padding:7px 9px}.filename{max-width:33vw}.actions{gap:4px}.actions button{padding:7px 8px;font-size:11px}footer{font-size:10px}.footerhelp{display:none}}
+</style></head><body>
+<header><div class="brand"><div class="mark">M</div><span>ALKIS · Mermaid Viewer</span></div><div class="sub">Diagramm aus dem Browser-Tab · verschieben · zoomen</div></header>
+<div class="toolbar"><div class="fileinfo"><div class="fileicon">M</div><div><div class="filename" id="filename">Diagramm wird geladen …</div><div class="filesub" id="filesub">Mermaid-Diagramm</div></div></div>
+<div class="actions"><button id="fit" class="primary" disabled>Einpassen</button><button id="plus" disabled>+</button><button id="minus" disabled>−</button><button id="actual" disabled>100 %</button><button id="export" disabled>SVG exportieren</button></div></div>
+<main id="stage"><div id="canvas"></div><div id="error" role="alert"></div></main>
+<footer><div class="status"><span class="dot" id="dot"></span><span id="status">Diagramm wird aufgebaut …</span></div><div class="footerhelp">Ziehen = verschieben · Mausrad = zoomen · Doppelklick = Zoom</div></footer>
+<script src="viewer.bundle.js"></script>
+</body></html>
