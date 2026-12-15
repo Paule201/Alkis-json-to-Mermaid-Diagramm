@@ -109,4 +109,4 @@ Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
 
 Die Erweiterung enthält gebündelte Open-Source-Bibliotheken (u. a. Mermaid und den ELK-Layouter, dieser unter EPL-2.0) mit eigenen Lizenzen. Details und Lizenztexte: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Copyright (c) 2026 DEIN NAME
+Copyright (c) 2026 Paule201
