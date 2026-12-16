@@ -21,7 +21,8 @@ Diese Erweiterung wurde in guter Zusammenarbeit mit Claude.ai erstellt.
 
 
 > [!IMPORTANT]
-> Die hinterlegte **aenderungsarten.json** -Datei ist als Beispiel Datei ausgefüllt. Für die Benutzung muss die JSON.Datei mit allen Änderungsarten in deinem Katasteramt geltenden Arten ausgefüllt werden.
+> Die hinterlegten Nummern in der **popup.js** -Datei sind Beispiel Zahlen und Änderungen. Bitte überprüfe, welche damals in deinem Katasteramt genutzten Zahlen und Änderungsgründe genutzt wurden.
+> Passe daraufhin die Tabelle in den ersten Zeilen der **popup.js** Datei an.
 
 
 ## Installation (Entwicklermodus)
