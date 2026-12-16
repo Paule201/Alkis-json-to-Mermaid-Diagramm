@@ -1,30 +1,19 @@
-// Änderungsliste: wird aus der externen Datei aenderungsarten.json geladen,
-// damit sie ohne Eingriff in den Code angepasst werden kann.
-let AENDERUNGSARTEN = {};
-
-async function loadAenderungsarten() {
-  const response = await fetch(chrome.runtime.getURL("aenderungsarten.json"));
-  if (!response.ok) {
-    throw new Error("aenderungsarten.json konnte nicht geladen werden.");
-  }
-  let parsed;
-  try {
-    parsed = await response.json();
-  } catch (e) {
-    throw new Error(
-      "aenderungsarten.json ist kein gültiges JSON (Komma oder Anführungszeichen prüfen)."
-    );
-  }
-  const result = {};
-  for (const [key, value] of Object.entries(parsed)) {
-    if (key.startsWith("_")) continue; // Hinweise/Kommentare
-    const code = parseInt(key, 10);
-    if (!Number.isNaN(code) && typeof value === "string" && value.trim()) {
-      result[code] = value.trim();
-    }
-  }
-  AENDERUNGSARTEN = result;
-}
+const AENDERUNGSARTEN = {
+  10: "Zerlegung",
+  12: "Sonderung (nach der Karte)",
+  15: "Verschmelzung (neu: ein Flurstück)",
+  16: "Verschmelzung (neu: mehrere Flurstücke)",
+  20: "Grenzherstellung",
+  41: "Einführung eines neuen Flurstückes",
+  45: "Umgemarkung eines Flurstückes",
+  46: "Interne Veränderung",
+  51: "Veränderung der Flurstücksfläche",
+  52: "Veränderung der Flurstücksbeschreibung",
+  53: "Veränderung der Lagebezeichnung",
+  54: "Veränderung der Nutzungsarten",
+  56: "Veränderung von zusätzlichen Angaben",
+  57: "Eintragung von Verfahren",
+};
 
 function trimNum(value) {
   const trimmed = String(value).replace(/^0+/, "");
