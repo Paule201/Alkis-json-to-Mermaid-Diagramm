@@ -1,5 +1,5 @@
 const AENDERUNGSARTEN = {
-  10: "Zerlegung",
+  11: "Zerlegung",
   12: "Sonderung (nach der Karte)",
   15: "Verschmelzung (neu: ein Flurstück)",
   16: "Verschmelzung (neu: mehrere Flurstücke)",
