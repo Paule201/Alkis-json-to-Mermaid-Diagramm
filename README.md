@@ -135,6 +135,14 @@ npm run build
   * Gemini
   * Claude.ai
 
+## Firefox
+
+> [!WARNING]
+> Das Plugin wurde für Chrome entwickelt und funktioniert damit in fast allen auf Chromium basierenden Browsern.
+> Firefox lädt nur local laufende Plugins nur für eine session, sodass das Plugin bei jedem Firefox Neustart neu in den Browser geladen werden müsste.
+> Das Erstellen einer Offizial App für Firefox um eine key für den Store zu erhalten wird der aktuellen Menge der Benutzer nicht gerechtfertigt.
+> Aus diesen Gründen ist der Reales für Firefox bis jetzt auf Eis gelegt.,  
+
 
 ## Lizenz
 
